@@ -4,7 +4,7 @@ import { LightBridge } from "@/components/ui/LightBridge";
 import { Marker } from "@/components/ui/Primitives";
 import { Reveal, RevealLines } from "@/components/ui/Reveal";
 import { footer } from "@/lib/content";
-import { externalProps, links } from "@/lib/site";
+import { externalProps, links, SUPPORT_EMAIL } from "@/lib/site";
 
 type FooterLink = { label: string; href: string; external?: boolean };
 const columns: { heading: string; items: FooterLink[] }[] = [
@@ -22,6 +22,7 @@ const columns: { heading: string; items: FooterLink[] }[] = [
       { label: "About", href: "#about" },
       { label: "Contact", href: links.contact },
       { label: "Support", href: links.support },
+      { label: SUPPORT_EMAIL, href: links.email },
     ],
   },
   {
