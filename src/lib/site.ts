@@ -41,7 +41,8 @@ export const links = {
   email: `mailto:${SUPPORT_EMAIL}`,
   helpCentre: env("NEXT_PUBLIC_HELP_CENTRE_URL", "#faq"),
   terms: env("NEXT_PUBLIC_TERMS_URL", "#"),
-  privacy: env("NEXT_PUBLIC_PRIVACY_URL", "#"),
+  privacy: env("NEXT_PUBLIC_PRIVACY_URL", "/privacy"),
+  referralTerms: env("NEXT_PUBLIC_REFERRAL_TERMS_URL", "/referral-terms"),
   riskDisclosure: env("NEXT_PUBLIC_RISK_DISCLOSURE_URL", "#"),
   x: env("NEXT_PUBLIC_X_URL", "https://x.com/getponte"),
   telegram: env("NEXT_PUBLIC_TELEGRAM_URL", "#"),
@@ -52,7 +53,7 @@ export const isPlaceholder = (href: string) => href.startsWith("#");
 
 /** Attributes for external links; placeholders stay same-tab. */
 export const externalProps = (href: string) =>
-  isPlaceholder(href)
+  isPlaceholder(href) || href.startsWith("/")
     ? {}
     : ({ target: "_blank", rel: "noopener noreferrer" } as const);
 

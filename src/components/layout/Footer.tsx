@@ -36,7 +36,8 @@ const columns: { heading: string; items: FooterLink[] }[] = [
     heading: "Legal",
     items: [
       { label: "Terms", href: links.terms },
-      { label: "Policy", href: links.privacy },
+      { label: "Privacy", href: links.privacy },
+      { label: "Referral terms", href: links.referralTerms },
       { label: "Risk Disclosure", href: links.riskDisclosure },
     ],
   },
