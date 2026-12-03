@@ -18,19 +18,27 @@ export const site = {
   copyrightYear: 2026,
 } as const;
 
+/** The owner's referral link: opens Ponte on WhatsApp (launch, 3 Dec 2026). */
+const WHATSAPP_LAUNCH = "https://go.getponte.com/r/CR5PEU";
+/** Ponte's support email. */
+export const SUPPORT_EMAIL = "support@getponte.com";
+
 export const links = {
   /** Web app entry point (Launch App CTA). */
-  app: env("NEXT_PUBLIC_APP_URL", "#launch"),
+  app: env("NEXT_PUBLIC_APP_URL", WHATSAPP_LAUNCH),
   /** Product deep links inside the app. Fall back to the app root. */
-  p2p: env("NEXT_PUBLIC_P2P_URL", env("NEXT_PUBLIC_APP_URL", "#launch")),
-  otc: env("NEXT_PUBLIC_OTC_URL", env("NEXT_PUBLIC_APP_URL", "#launch")),
+  p2p: env("NEXT_PUBLIC_P2P_URL", env("NEXT_PUBLIC_APP_URL", WHATSAPP_LAUNCH)),
+  otc: env("NEXT_PUBLIC_OTC_URL", env("NEXT_PUBLIC_APP_URL", WHATSAPP_LAUNCH)),
   /** WhatsApp assistant (wa.me / click-to-chat). */
-  whatsapp: env("NEXT_PUBLIC_WHATSAPP_URL", "#whatsapp"),
+  whatsapp: env("NEXT_PUBLIC_WHATSAPP_URL", WHATSAPP_LAUNCH),
   /** Support channel (WhatsApp or help desk). */
-  support: env("NEXT_PUBLIC_SUPPORT_URL", env("NEXT_PUBLIC_WHATSAPP_URL", "#faq")),
-  appStore: env("NEXT_PUBLIC_APP_STORE_URL", "#launch"),
-  googlePlay: env("NEXT_PUBLIC_GOOGLE_PLAY_URL", "#launch"),
-  contact: env("NEXT_PUBLIC_CONTACT_URL", "#faq"),
+  /** Opens the WhatsApp help line (the bot hands "support" to the team). */
+  support: env("NEXT_PUBLIC_SUPPORT_URL", "https://wa.me/447424097033?text=support"),
+  /** Mobile apps are not out yet: these show "Coming soon" (see ComingSoon.tsx). */
+  appStore: env("NEXT_PUBLIC_APP_STORE_URL", "#coming-soon-ios"),
+  googlePlay: env("NEXT_PUBLIC_GOOGLE_PLAY_URL", "#coming-soon-android"),
+  contact: env("NEXT_PUBLIC_CONTACT_URL", `mailto:${SUPPORT_EMAIL}`),
+  email: `mailto:${SUPPORT_EMAIL}`,
   helpCentre: env("NEXT_PUBLIC_HELP_CENTRE_URL", "#faq"),
   terms: env("NEXT_PUBLIC_TERMS_URL", "#"),
   privacy: env("NEXT_PUBLIC_PRIVACY_URL", "#"),

@@ -7,6 +7,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProvider } from "@/lib/scroll/ScrollProvider";
 import { PerfProbe } from "@/components/dev/PerfProbe";
+import { ComingSoon } from "@/components/site/ComingSoon";
+import { TrafficBeacon } from "@/components/site/TrafficBeacon";
 import { site } from "@/lib/site";
 import "@fontsource/space-grotesk/300.css";
 import "@fontsource/space-grotesk/400.css";
@@ -82,6 +84,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <ComingSoon />
+          <TrafficBeacon />
           <PerfProbe />
         </ScrollProvider>
       </body>
