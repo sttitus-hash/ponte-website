@@ -21,7 +21,7 @@ export const site = {
 /** The owner's referral link: opens Ponte on WhatsApp (launch, 3 Dec 2026). */
 const WHATSAPP_LAUNCH = "https://go.getponte.com/r/CR5PEU";
 /** Ponte's support email. */
-export const SUPPORT_EMAIL = "support@getponte.com";
+export const SUPPORT_EMAIL = "hello@getponte.com";
 
 export const links = {
   /** Web app entry point (Launch App CTA). */
