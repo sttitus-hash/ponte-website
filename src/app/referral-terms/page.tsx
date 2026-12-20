@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Referral Programme Terms",
-  description: "How Ponte's referral programme works: earning $1 per successful referral and withdrawing your earnings.",
+  description: "How Ponte's referral programme works: your referral link, your referral balance and withdrawing your earnings.",
   alternates: { canonical: "/referral-terms" },
 };
 
@@ -12,7 +12,7 @@ const mail = <a className="text-lime underline" href={`mailto:${SUPPORT_EMAIL}`}
 
 export default function ReferralTermsPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Referral Programme Terms" updated="3 December 2026">
+    <LegalPage eyebrow="Legal" title="Referral Programme Terms" updated="20 December 2026">
       <Section title="The programme">
         <p>
           The Ponte referral programme is run by Ponte Digital LTD (formerly VetMe Digital LTD), RC 8472561. By
@@ -33,10 +33,10 @@ export default function ReferralTermsPage() {
       <Section title="Earning rewards">
         <List
           items={[
-            <>You earn <b>$1 (one US dollar)</b> for each <b>successful referral</b>.</>,
-            "A referral is successful when your friend completes identity verification on Ponte, including the BVN check.",
-            "Friends who register but do not finish verification are shown as pending and do not earn a reward until they finish.",
-            <>Ask the assistant for your <b>referral earnings</b> to see your balance and how many successful referrals you have.</>,
+            <>The <b>$1 reward</b> for each friend who signed up and completed identity verification <b>has ended</b>. New sign-ups no longer earn this reward.</>,
+            "Friends who sign up with your link are still counted as your referrals.",
+            "Rewards you earned before the change stay in your balance and can be withdrawn under these terms.",
+            <>Ask the assistant for your <b>referral earnings</b> to see your balance.</>,
           ]}
         />
       </Section>
@@ -44,7 +44,7 @@ export default function ReferralTermsPage() {
       <Section title="Withdrawing your earnings">
         <List
           items={[
-            <>You can withdraw your earnings once you have <b>20 successful referrals</b>. Ponte may allow an earlier withdrawal in some cases.</>,
+            <>You can withdraw once your referral balance is at least <b>$5 (five US dollars)</b>.</>,
             <>To withdraw, type <b>withdraw referral earnings</b> in the Ponte WhatsApp chat and send your bank details (bank name, account number and account name), or use the bank account you already saved with Ponte.</>,
             "Withdrawals are processed within 24 hours, and you will get a message when yours is paid.",
             "Make sure your bank details are correct and in your own name. We are not responsible for payments sent to details you gave us incorrectly.",
