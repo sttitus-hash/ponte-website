@@ -108,7 +108,10 @@ export default async function ChampionshipPage() {
       <p className="mt-3 text-[15px] text-grey">
         {feed ? `${day(feed.starts_at, tz)} to ${day(lastDay!, tz)}` : "Dates will be announced soon."}
       </p>
-      <a href={links.whatsapp} className="mt-8 inline-block rounded-full bg-lime px-7 py-3 text-[15px] font-medium text-black">Join on WhatsApp</a>
+      <div className="mt-8 flex flex-wrap items-center gap-5">
+        <a href={links.whatsapp} className="inline-block rounded-full bg-lime px-7 py-3 text-[15px] font-medium text-black">Join on WhatsApp</a>
+        <a href="/championship/rules" className="text-[15px] text-cream underline">Official rules</a>
+      </div>
 
       {feed && feed.status !== "upcoming" ? (
         <section className="mt-16">
@@ -157,7 +160,7 @@ export default async function ChampionshipPage() {
           ]} />
         </Section>
         <p className="text-[14px] text-grey">
-          Run by Ponte Digital LTD. Questions: <a className="text-lime underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Full rules will be published before the start.
+          Run by Ponte Digital LTD. Questions: <a className="text-lime underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Read the <a className="text-lime underline" href="/championship/rules">full rules</a>.
         </p>
       </div>
     </article>
