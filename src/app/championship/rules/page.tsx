@@ -24,6 +24,10 @@ function Prizes({ rows }: { rows: number[] }) {
 export default function ChampionshipRulesPage() {
   return (
     <LegalPage eyebrow="Ponte Championship" title="Official Rules" updated="21 December 2026">
+      <p>
+        <a className="text-lime underline" href="/ponte-championship-rules.pdf" download>Download these rules (PDF)</a>
+      </p>
+
       <Section title="1. The organiser">
         <p>
           The Ponte Championship (the &quot;Championship&quot;) is run by Ponte Digital LTD (formerly VetMe Digital LTD),
