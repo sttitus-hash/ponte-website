@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 /**
  * Site-wide configuration.
  *
@@ -26,9 +27,9 @@ export const SUPPORT_EMAIL = "hello@getponte.com";
 export const links = {
   /** Web app entry point (Launch App CTA). */
   app: env("NEXT_PUBLIC_APP_URL", WHATSAPP_LAUNCH),
-  /** Product deep links inside the app. Fall back to the app root. */
-  p2p: env("NEXT_PUBLIC_P2P_URL", env("NEXT_PUBLIC_APP_URL", WHATSAPP_LAUNCH)),
-  otc: env("NEXT_PUBLIC_OTC_URL", env("NEXT_PUBLIC_APP_URL", WHATSAPP_LAUNCH)),
+  /** P2P and OTC are not open yet: these go to the "Coming soon" pages (/p2p, /otc). */
+  p2p: env("NEXT_PUBLIC_P2P_URL", asset("/p2p")),
+  otc: env("NEXT_PUBLIC_OTC_URL", asset("/otc")),
   /** WhatsApp assistant (wa.me / click-to-chat). */
   whatsapp: env("NEXT_PUBLIC_WHATSAPP_URL", WHATSAPP_LAUNCH),
   /** Support channel (WhatsApp or help desk). */
