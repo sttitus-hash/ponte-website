@@ -45,7 +45,8 @@ export const links = {
   referralTerms: env("NEXT_PUBLIC_REFERRAL_TERMS_URL", "/referral-terms"),
   riskDisclosure: env("NEXT_PUBLIC_RISK_DISCLOSURE_URL", "#"),
   x: env("NEXT_PUBLIC_X_URL", "https://x.com/getponte"),
-  telegram: env("NEXT_PUBLIC_TELEGRAM_URL", "#"),
+  /** Official Telegram portal (verified entry to the community group). */
+  telegram: env("NEXT_PUBLIC_TELEGRAM_URL", "https://t.me/Pontetoken"),
 } as const;
 
 /** True when a link still points at a placeholder anchor rather than a real URL. */
