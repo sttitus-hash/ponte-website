@@ -46,6 +46,7 @@ const columns: { heading: string; items: FooterLink[] }[] = [
     items: [
       { label: "X", href: links.x, external: true },
       { label: "Telegram", href: links.telegram, external: true },
+      { label: "WhatsApp", href: links.whatsapp, external: true },
     ],
   },
   {
