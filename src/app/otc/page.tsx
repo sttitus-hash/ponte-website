@@ -3,7 +3,7 @@ import { ComingSoonPage } from "@/components/site/ComingSoonPage";
 
 export const metadata: Metadata = {
   title: "OTC Trading: coming soon",
-  description: "Large-volume OTC trades on Ponte is coming soon. Use the WhatsApp Ramp today.",
+  description: "Large-volume OTC trades is moving to Ponte. Use the WhatsApp Ramp today.",
   alternates: { canonical: "/otc" },
 };
 

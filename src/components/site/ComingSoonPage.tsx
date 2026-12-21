@@ -20,7 +20,7 @@ export function ComingSoonPage({ product }: { product: string }) {
           Coming <span className="text-lime">soon.</span>
         </h1>
         <p className="mt-6 max-w-[420px] text-[16px] leading-[1.6] text-cream/80">
-          {product} is on its way. Buy and sell USDT and USDC on WhatsApp today, and follow the official
+          {product} is moving to Ponte. Buy and sell USDT and USDC on WhatsApp today, and follow the official
           Telegram channel for launch news.
         </p>
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
