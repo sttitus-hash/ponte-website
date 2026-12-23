@@ -16,17 +16,18 @@ export type Row = { rank: number; player: string; total_ngn?: number; prize_ngn?
 export type Status = "upcoming" | "running" | "ended" | null;
 
 export const naira = (n: number) => "₦" + Math.round(n).toLocaleString("en-NG");
-const digits = (n: number) => Math.round(n).toLocaleString("en-NG");
 const ORD = ["1st", "2nd", "3rd", "4th", "5th"];
 
 const shell = "mx-auto w-full max-w-[1600px] px-gutter";
 
-/** ₦ set in the display face beside Ponte Dot digits (the dot face is digits and capitals only). */
+/**
+ * Money is set in the display face: Ponte Dot's comma reads as a full stop and its dotted digits
+ * are faint at these sizes, so the dot face is kept for counters and step numbers only.
+ */
 function Naira({ value, className = "" }: { value: number; className?: string }) {
   return (
-    <span className={`inline-flex items-baseline whitespace-nowrap ${className}`}>
-      <span className="mr-[0.06em] font-[family-name:var(--font-display)] text-[0.74em] font-normal leading-none">₦</span>
-      <span className="font-[family-name:var(--font-dot)] leading-none tracking-[-0.03em]">{digits(value)}</span>
+    <span className={`whitespace-nowrap font-[family-name:var(--font-display)] font-normal leading-none tracking-[-0.035em] ${className}`}>
+      {naira(value)}
     </span>
   );
 }
@@ -123,7 +124,7 @@ export function ChampionshipHero({
             <span>Paid in naira</span>
           </p>
           <p className="mt-6 text-lime lg:mt-9">
-            <Naira value={total} className="text-[clamp(2.5rem,1rem+7.4vw,4.75rem)] lg:text-[clamp(3rem,4.6vw,4.9rem)]" />
+            <Naira value={total} className="text-[clamp(2.75rem,1rem+8.6vw,5rem)] lg:text-[clamp(3.25rem,5.1vw,5.4rem)]" />
           </p>
           <dl className="mt-7 grid grid-cols-3 border-t border-white/10 lg:mt-10">
             {[
@@ -134,7 +135,7 @@ export function ChampionshipHero({
               <div key={l} className={`pt-5 ${i ? "border-l border-white/10 pl-4 lg:pl-6" : ""}`}>
                 <dt className="sr-only">{l}</dt>
                 <dd>
-                  <span className="block font-[family-name:var(--font-dot)] text-[2.25rem] leading-none text-white lg:text-[2.75rem]">{n}</span>
+                  <span className="block font-[family-name:var(--font-dot)] text-[2.75rem] leading-none text-white lg:text-[3.5rem]">{n}</span>
                   <span className="mt-2 block text-mono-12 text-grey" aria-hidden="true">
                     {l}
                   </span>
@@ -193,7 +194,7 @@ function Way({
       <div className={`mt-8 border-t ${t.rule} pt-6`}>
         <p className={`text-mono-12 ${t.soft}`}>1st prize</p>
         <p className="mt-3">
-          <Naira value={prizes[0]} className="text-[clamp(2.25rem,1.4rem+3.6vw,3.25rem)] lg:text-[clamp(2.1rem,3.1vw,3.4rem)]" />
+          <Naira value={prizes[0]} className="text-[clamp(2.5rem,1.4rem+4.4vw,3.5rem)] lg:text-[clamp(2.4rem,3.5vw,3.9rem)]" />
         </p>
       </div>
       <ol className="mt-6" start={2}>
