@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "$PONTE token: launch and holdings disclosure",
-  description: "How $PONTE launched on Robinhood Chain, how much of the supply Ponte Digital LTD bought at launch, and where to check it.",
+  description: "How $PONTE launched on Robinhood Chain, how much of the supply Ponte Digital LTD bought at launch, what those tokens are for, and where to check it.",
   alternates: { canonical: "/token" },
 };
 
@@ -64,9 +64,24 @@ export default function TokenPage() {
             <>The wallet that created the token, {addr(CREATOR_WALLET)}, received 800,000,000 $PONTE in the creation transaction. That purchase completed the Flap bonding curve, so there was no public sale on the curve.</>,
             "From 22:17 UTC on 23 December 2026 that wallet sent those tokens on to other wallets, mostly in amounts of 1% to 3% of the supply each. Within an hour of launch it held no $PONTE.",
             "Those transfers are public. Open the creator wallet on the explorer and follow its token transfers to see every receiving wallet.",
-            "Ponte has not yet published who controls each receiving wallet, how the tokens are allocated, or any lock or vesting schedule. As of this update the largest holders other than the pool are ordinary wallets, not lock or vesting contracts.",
+            "Ponte has not yet published which receiving wallet belongs to which allocation below. As of this update the largest holders other than the pool are ordinary wallets, not lock or vesting contracts.",
           ]}
         />
+      </Section>
+
+      <Section title="What the 80% is for">
+        <p>Ponte Digital LTD has allocated the tokens it bought as follows. Each figure is a share of the total supply.</p>
+        <List
+          items={[
+            <><b>Team: 10%.</b> Available from launch.</>,
+            <><b>Growth: 40%.</b> For influencer (KOL) marketing, platform marketing, airdrops and over-the-counter sales. 10% is available from launch, then a further 10% each month.</>,
+            <><b>Reserve: 30%.</b> Not to be used for six months, until 23 June 2027.</>,
+          ]}
+        />
+        <p>
+          So 20% of the supply is available to Ponte from launch, on top of the 20% in the pool. This schedule is Ponte&apos;s commitment. It is not
+          enforced by a lock or vesting contract.
+        </p>
       </Section>
 
       <Section title="Buying as a member of the public">
@@ -92,7 +107,7 @@ export default function TokenPage() {
         <List
           items={[
             "80% of the supply was bought by Ponte Digital LTD at launch. Those tokens now sit in many separate wallets, so holder lists and top-holder percentages on trackers understate how concentrated the supply is.",
-            "Ponte has not published a lock or vesting contract for any of those tokens. A sale of even a few percent of the supply would move the price sharply.",
+            "The release schedule on this page is a commitment by Ponte, not a contract lock. A sale of even a few percent of the supply would move the price sharply.",
             "The pool started small, so prices can move quickly.",
             "Nothing on this page is investment advice or a promise of price, returns or listings. Only buy what you can afford to lose.",
             "$PONTE does not give ownership of Ponte Digital LTD.",
