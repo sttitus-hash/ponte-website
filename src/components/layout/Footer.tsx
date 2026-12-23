@@ -30,6 +30,7 @@ const columns: { heading: string; items: FooterLink[] }[] = [
     items: [
       { label: "FAQs", href: "#faq" },
       { label: "Help Centre", href: links.helpCentre },
+      { label: "Whitepaper", href: links.whitepaper },
     ],
   },
   {

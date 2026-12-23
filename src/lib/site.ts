@@ -24,6 +24,9 @@ const WHATSAPP_LAUNCH = "https://go.getponte.com/r/CR5PEU";
 /** Ponte's support email. */
 export const SUPPORT_EMAIL = "hello@getponte.com";
 
+/** Ponte Pay Whitepaper, website edition. Replace the file and these three values together for a new version. */
+export const WHITEPAPER = { pdf: asset("/ponte-pay-whitepaper-v1.2.pdf"), version: "1.2", date: "December 2026", pages: 30 } as const;
+
 export const links = {
   /** Web app entry point (Launch App CTA). */
   app: env("NEXT_PUBLIC_APP_URL", WHATSAPP_LAUNCH),
@@ -44,6 +47,8 @@ export const links = {
   terms: env("NEXT_PUBLIC_TERMS_URL", "#"),
   privacy: env("NEXT_PUBLIC_PRIVACY_URL", "/privacy"),
   referralTerms: env("NEXT_PUBLIC_REFERRAL_TERMS_URL", "/referral-terms"),
+  /** Whitepaper page; the PDF itself is WHITEPAPER_PDF. */
+  whitepaper: asset("/whitepaper"),
   riskDisclosure: env("NEXT_PUBLIC_RISK_DISCLOSURE_URL", "#"),
   x: env("NEXT_PUBLIC_X_URL", "https://x.com/getponte"),
   /** Official Telegram portal (verified entry to the community group). */
