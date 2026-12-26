@@ -232,7 +232,7 @@ export function ChampionshipWays({ prizes }: { prizes: { traders: number[]; refe
             The trading of the people you referred adds to your referrer total. Get your link by sending <Cmd>referral link</Cmd> on WhatsApp.
           </Way>
           <Way tone="cream" step="03" label="Top content creators" title="Create" prizes={prizes.creators} index={2}>
-            Post about Ponte on TikTok, Instagram, X, YouTube or Facebook, then send <Cmd>submit</Cmd> followed by the link on WhatsApp. Entries are
+            Follow @getponte on X. Post about Ponte on TikTok, Instagram, X, YouTube or Facebook, then send <Cmd>submit</Cmd> followed by the link on WhatsApp. Entries are
             judged on quality, engagement and originality.
           </Way>
         </div>

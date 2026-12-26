@@ -23,9 +23,9 @@ function Prizes({ rows }: { rows: number[] }) {
 
 export default function ChampionshipRulesPage() {
   return (
-    <LegalPage eyebrow="Ponte Championship" title="Official Rules" updated="21 December 2026">
+    <LegalPage eyebrow="Ponte Championship" title="Official Rules" updated="26 December 2026">
       <p>
-        <a className="text-lime underline" href="/ponte-championship-rules.pdf" download>Download these rules (PDF)</a>
+        <a className="text-lime underline" href="/ponte-championship-rules.pdf" download>Download these rules (PDF)</a> <span className="text-grey">The PDF is dated 21 December. Where it differs, the rules on this page apply.</span>
       </p>
 
       <Section title="1. The organiser">
@@ -90,6 +90,7 @@ export default function ChampionshipRulesPage() {
       <Section title="7. Content creators">
         <List items={[
           <>Post original content about using Ponte (videos, threads, tutorials or reviews) on TikTok, Instagram, X, YouTube or Facebook. Tag <b>@getponte</b>, use <b>#PonteChampionship</b> and include the Ponte website or WhatsApp link.</>,
+          <>You must follow <b>@getponte</b> on X, and keep following until the results are final. We may ask for your X username to check this before a prize is paid.</>,
           <>Enter each post by sending <b>submit</b> followed by the post&apos;s link in the Ponte WhatsApp chat, before the Championship ends. Up to 10 entries per person. Keep entries public until the results are final.</>,
           "Our team accepts or rejects each entry (with a reason). Accepted entries are scored from 0 to 100 by judges on: content quality and educational value (30%), genuine audience engagement (25%) and originality and creativity (20%). Attributed new customers (25%) will only be used if Ponte announces it before the start; otherwise its weight is shared across the other three in proportion.",
           "Your score is your best accepted entry, averaged across judges. Ties are decided by: content quality, then originality, then the earliest accepted entry.",
