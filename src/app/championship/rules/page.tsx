@@ -24,7 +24,7 @@ export default function ChampionshipRulesPage() {
   return (
     <LegalPage eyebrow="Ponte Championship" title="Official Rules" updated="26 December 2026">
       <p>
-        <a className="text-lime underline" href="/ponte-championship-rules.pdf" download>Download these rules (PDF)</a> <span className="text-grey">The PDF is dated 21 December. Where it differs, the rules on this page apply.</span>
+        <a className="text-lime underline" href="/ponte-championship-rules.pdf" download>Download these rules (PDF)</a>
       </p>
 
       <Section title="1. The organiser">
@@ -39,6 +39,7 @@ export default function ChampionshipRulesPage() {
         <List items={[
           <>The Championship lasts <b>35 days</b>, from 00:00 on the start date to 23:59:59 on the 35th day, <b>Lagos time (WAT)</b>.</>,
           "The start date is announced on this website and in the Ponte WhatsApp chat before it begins.",
+          <>This Championship runs from <b>27 December 2026 to 30 January 2027</b>.</>,
           "For progress updates the 35 days are split into five weeks. There are no weekly prizes: everything counts towards one total for the whole Championship.",
         ]} />
       </Section>
