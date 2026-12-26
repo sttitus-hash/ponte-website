@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   title: "Ponte Championship Rules",
   description: "Official rules of the Ponte Championship: 35 days, three groups, top 10 in each, ₦15,000,000 in prizes.",
   alternates: { canonical: "/championship/rules" },
-  robots: { index: false, follow: false },
 };
 
 const mail = <a className="text-lime underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;

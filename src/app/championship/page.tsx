@@ -14,7 +14,7 @@ import {
  * Ponte Championship page. Reads the anonymous public feed from the Ponte backend
  * (server-side, refreshed every 60 s). While the contest is switched off the feed
  * returns 404 and the page shows the prizes with "Coming soon".
- * Not linked from the menu or sitemap, and not indexed, until launch.
+ * Linked from the menu, footer and sitemap since the contest was scheduled (26 Dec 2026).
  */
 export const revalidate = 60;
 
@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   title: "Ponte Championship",
   description: "Trade, refer and create on Ponte for 35 days. Top 10 traders, referrers and creators share ₦15,000,000.",
   alternates: { canonical: "/championship" },
-  robots: { index: false, follow: false },
 };
 
 type Feed = {

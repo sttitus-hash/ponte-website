@@ -4,7 +4,7 @@ import { LightBridge } from "@/components/ui/LightBridge";
 import { Marker } from "@/components/ui/Primitives";
 import { Reveal, RevealLines } from "@/components/ui/Reveal";
 import { footer } from "@/lib/content";
-import { externalProps, links, SUPPORT_EMAIL } from "@/lib/site";
+import { championship, externalProps, links, SUPPORT_EMAIL } from "@/lib/site";
 
 type FooterLink = { label: string; href: string; external?: boolean };
 const columns: { heading: string; items: FooterLink[] }[] = [
@@ -14,6 +14,7 @@ const columns: { heading: string; items: FooterLink[] }[] = [
       { label: "P2P Trading", href: "#p2p" },
       { label: "OTC Trading", href: "#otc" },
       { label: "WhatsApp Ramp", href: "#whatsapp" },
+      championship,
     ],
   },
   {

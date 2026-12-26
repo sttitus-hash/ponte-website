@@ -8,7 +8,7 @@ import { Marker } from "@/components/ui/Primitives";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useScrollDirection } from "@/hooks/useScrollDirection";
 import { ease } from "@/lib/motion";
-import { links, nav } from "@/lib/site";
+import { championship, links, nav } from "@/lib/site";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const sectionIds = nav.map((n) => n.href.slice(1));
@@ -19,6 +19,7 @@ const menuDescriptors: Record<string, string> = {
   "#whatsapp": "Trade in chat",
   "#about": "Since 2022",
   "#faq": "Questions",
+  [championship.href]: "₦15m in prizes",
 };
 
 /** Height of the hero before the compact header is allowed to appear. */
@@ -69,6 +70,11 @@ export function Header() {
                 </li>
               );
             })}
+            <li>
+              <NavLink href={championship.href} active={false} layoutId="desktop-marker">
+                {championship.label}
+              </NavLink>
+            </li>
           </ul>
 
           <div className="absolute right-5 top-5">
@@ -285,7 +291,7 @@ function MobileMenu({
         >
           <nav aria-label="Mobile">
             <ul className="flex flex-col border-t border-divider">
-              {nav.map((item, i) => {
+              {[...nav, championship].map((item, i) => {
                 const isActive = active === item.href.slice(1);
                 return (
                   <motion.li

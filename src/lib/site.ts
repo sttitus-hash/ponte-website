@@ -61,6 +61,9 @@ export const externalProps = (href: string) =>
     ? {}
     : ({ target: "_blank", rel: "noopener noreferrer" } as const);
 
+/** The running contest: in the full menu, the mobile menu and the footer (the compact bar has no room). */
+export const championship = { label: "Championship", href: asset("/championship") } as const;
+
 export const nav = [
   { label: "P2P", href: "#p2p" },
   { label: "OTC", href: "#otc" },
