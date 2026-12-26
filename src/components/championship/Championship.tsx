@@ -106,7 +106,7 @@ export function ChampionshipHero({
             {dates ?? "Dates will be announced soon."}
           </Reveal>
           <Reveal immediate index={6} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Button href={links.whatsapp} circleIcon={<Whatsapp className="size-[18px]" />}>
+            <Button href={links.whatsappChampionship} circleIcon={<Whatsapp className="size-[18px]" />}>
               Join on WhatsApp
             </Button>
             <a
@@ -334,7 +334,7 @@ export function ChampionshipWhatsApp() {
               Send any of these to Ponte on WhatsApp.
             </Reveal>
             <Reveal index={3} className="mt-8">
-              <Button href={links.whatsapp} circleIcon={<Whatsapp className="size-[18px]" />}>
+              <Button href={links.whatsappChampionship} circleIcon={<Whatsapp className="size-[18px]" />}>
                 Join on WhatsApp
               </Button>
             </Reveal>
@@ -459,7 +459,7 @@ export function ChampionshipClosing({ total }: { total: number }) {
               <RevealLines as="h2" id="championship-join" lines={["35 days.", "Three ways to win."]} className="text-h1 mt-6" />
             </div>
             <div className="flex flex-col items-start gap-6 lg:items-end">
-              <Button href={links.whatsapp} variant="ink" circleIcon={<Whatsapp className="size-[18px]" />}>
+              <Button href={links.whatsappChampionship} variant="ink" circleIcon={<Whatsapp className="size-[18px]" />}>
                 Join on WhatsApp
               </Button>
               <p className="flex flex-wrap gap-x-6 gap-y-3 text-mono-14 uppercase">
