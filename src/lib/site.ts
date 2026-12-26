@@ -32,6 +32,8 @@ export const links = {
   otc: env("NEXT_PUBLIC_OTC_URL", asset("/otc")),
   /** WhatsApp assistant (wa.me / click-to-chat). */
   whatsapp: env("NEXT_PUBLIC_WHATSAPP_URL", WHATSAPP_LAUNCH),
+  /** Championship page: a plain chat link with no referral code, so nobody who joins from it is credited to the owner. */
+  whatsappChampionship: "https://wa.me/447424097033?text=Hi",
   /** Support channel (WhatsApp or help desk). */
   /** Opens the WhatsApp help line (the bot hands "support" to the team). */
   support: env("NEXT_PUBLIC_SUPPORT_URL", "https://wa.me/447424097033?text=support"),
