@@ -12,7 +12,7 @@ const mail = <a className="text-lime underline" href={`mailto:${SUPPORT_EMAIL}`}
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="3 December 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="27 December 2026">
       <Section title="Who we are">
         <p>
           Ponte is operated by <b>Ponte Digital LTD</b> (formerly VetMe Digital LTD), a company registered in Nigeria
@@ -32,7 +32,8 @@ export default function PrivacyPage() {
           items={[
             <><b>Contact details:</b> your WhatsApp phone number and WhatsApp profile name, and your email address if you give it to us.</>,
             <><b>Identity details:</b> your name, date of birth, gender and Bank Verification Number (BVN), which you enter in our WhatsApp registration form.</>,
-            <><b>Identity document and selfie:</b> your ID (for example your NIN, driver&apos;s licence, passport or voter&apos;s card) and a selfie, which you capture on Smile ID&apos;s secure verification page, not inside WhatsApp. We receive the result of the check and the details needed to confirm it.</>,
+            <><b>Selfie:</b> a photo of your face, which you take on Dojah&apos;s secure verification page, not inside WhatsApp. We receive the result of the check and the details needed to confirm it.</>,
+            <><b>Identity document:</b> if you were verified before we moved to Dojah, the ID you gave Smile ID, our earlier provider, for example your NIN or passport.</>,
             <><b>Transaction details:</b> the orders you place, amounts, rates, wallet addresses and the bank account details you give us for payouts.</>,
             <><b>Messages:</b> what you send to our WhatsApp assistant and to our support team, including photos or files you send to support.</>,
             <><b>Referral details:</b> who invited you, who you invite, and the bank details you give to withdraw referral earnings.</>,
@@ -45,8 +46,8 @@ export default function PrivacyPage() {
         <List
           items={[
             "To verify that you are who you say you are before you can buy or sell.",
-            "Your BVN is checked through Smile ID against the official BVN record to confirm that your name, date of birth and gender match.",
-            "Your ID document and selfie are checked by Smile ID to confirm the document is genuine and belongs to you.",
+            "Your BVN is checked through Dojah against the official BVN record to confirm that your name, date of birth and gender match.",
+            "Your selfie is compared by Dojah with the photo on your BVN record to confirm it is you.",
             "To meet our legal obligations, including anti-money-laundering and fraud-prevention checks.",
           ]}
         />
@@ -73,7 +74,7 @@ export default function PrivacyPage() {
         <p>We share personal information only with providers that help us run Ponte, and only what each one needs:</p>
         <List
           items={[
-            <><b>Smile ID</b>, for identity and BVN verification.</>,
+            <><b>Dojah</b>, for identity and BVN verification. Smile ID did these checks before.</>,
             <><b>Quidax</b>, a licensed digital asset operator, for buying and selling, and its banking and payment partners for naira payments.</>,
             <><b>Meta (WhatsApp)</b>, which carries our messages with you.</>,
             <><b>OpenAI</b>, whose AI helps our assistant understand and answer your chat messages. The BVN you enter in the registration form is not sent to it. Please don&apos;t type your BVN, PIN or other sensitive numbers into the chat.</>,
