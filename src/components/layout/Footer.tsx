@@ -90,7 +90,7 @@ export function Footer() {
 
           <hr className="my-10 border-divider lg:mb-10 lg:mt-[48px]" />
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-6">
+          <nav aria-label="Footer" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-6">
             {columns.map((col) => (
               <div key={col.heading}>
                 <h3 className="text-mono-12 text-grey">{col.heading}</h3>
