@@ -19,8 +19,8 @@ export const site = {
   copyrightYear: 2026,
 } as const;
 
-/** The owner's referral link: opens Ponte on WhatsApp (launch, 3 Dec 2026). */
-const WHATSAPP_LAUNCH = "https://go.getponte.com/r/CR5PEU";
+/** Plain WhatsApp chat link, with no referral code: nobody is credited for people who join from the website. */
+const WHATSAPP_LAUNCH = "https://wa.me/447424097033?text=Hi";
 /** Ponte's support email. */
 export const SUPPORT_EMAIL = "hello@getponte.com";
 
@@ -32,8 +32,8 @@ export const links = {
   otc: env("NEXT_PUBLIC_OTC_URL", asset("/otc")),
   /** WhatsApp assistant (wa.me / click-to-chat). */
   whatsapp: env("NEXT_PUBLIC_WHATSAPP_URL", WHATSAPP_LAUNCH),
-  /** Championship page: a plain chat link with no referral code, so nobody who joins from it is credited to the owner. */
-  whatsappChampionship: "https://wa.me/447424097033?text=Hi",
+  /** Championship page: a plain chat link with no referral code. */
+  whatsappChampionship: WHATSAPP_LAUNCH,
   /** Support channel (WhatsApp or help desk). */
   /** Opens the WhatsApp help line (the bot hands "support" to the team). */
   support: env("NEXT_PUBLIC_SUPPORT_URL", "https://wa.me/447424097033?text=support"),
