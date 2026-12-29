@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import {
   ChampionshipBoards,
   ChampionshipClosing,
-  ChampionshipEligibility,
   ChampionshipHero,
-  ChampionshipTimeline,
+  ChampionshipQuestions,
+  ChampionshipSteps,
+  ChampionshipTrust,
   ChampionshipWays,
-  ChampionshipWhatsApp,
   type Row,
 } from "@/components/championship/Championship";
 
@@ -20,7 +20,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Ponte Championship",
-  description: "Trade, refer and create on Ponte for 35 days. Top 10 traders, referrers and creators share ₦15,000,000.",
+  description: "Win a share of ₦15,000,000. Trade, refer or create with Ponte on WhatsApp. The top 10 in each win, paid in naira.",
   alternates: { canonical: "/championship" },
 };
 
@@ -68,17 +68,22 @@ export default async function ChampionshipPage() {
   const tz = feed?.timezone ?? "Africa/Lagos";
   const lastDay = feed ? new Date(new Date(feed.ends_at).getTime() - 1).toISOString() : null;
   const dates = feed ? `${day(feed.starts_at, tz)} to ${day(lastDay!, tz)}` : null;
+  const ends = lastDay ? new Intl.DateTimeFormat("en-GB", { timeZone: tz, day: "numeric", month: "long" }).format(new Date(lastDay)) : null;
+  // refreshed with the page every minute
+  const daysLeft = feed ? Math.max(1, Math.ceil((new Date(feed.ends_at).getTime() - new Date(feed.updated_at).getTime()) / 86_400_000)) : null;
+  const status = feed?.status ?? null;
+  const open = status !== "ended";
   const showBoards = !!feed && feed.status !== "upcoming";
 
   return (
     <article className="text-cream">
-      <ChampionshipHero name={feed?.name ?? "Ponte Championship"} status={feed?.status ?? null} total={total} dates={dates} />
+      <ChampionshipHero status={status} total={total} ends={ends} daysLeft={daysLeft} />
+      <ChampionshipSteps />
+      <ChampionshipWays prizes={prizes} open={open} />
+      <ChampionshipTrust />
       {showBoards ? <ChampionshipBoards final={feed.final} boards={feed.boards} /> : null}
-      <ChampionshipWays prizes={prizes} />
-      <ChampionshipWhatsApp />
-      <ChampionshipTimeline />
-      <ChampionshipEligibility />
-      <ChampionshipClosing total={total} />
+      <ChampionshipQuestions dates={dates} />
+      <ChampionshipClosing total={total} ends={ends} open={open} />
     </article>
   );
 }
