@@ -35,11 +35,12 @@ export function ChampionshipHero({ status, total, ends, daysLeft }: { status: St
             <p className="flex flex-wrap gap-2 text-[16px] font-medium leading-none">
               <span className="flex items-center gap-2 rounded-[4px] bg-ink px-3 py-2 text-lime">
                 {status === "running" ? <span aria-hidden="true" className="size-2 rounded-full bg-lime" /> : null}
-                {status === "running" ? "Live now" : status === "ended" ? "Finished" : "Ponte Championship"}
+                {status === "running" ? "Live now" : status === "ended" ? "Finished" : "Coming soon"}
               </span>
               {status === "running" && left ? <span className="rounded-[4px] bg-ink/10 px-3 py-2">{left}</span> : null}
             </p>
-            <h1 id="championship-title" className={`${display} mt-4 font-medium tracking-[-0.04em]`}>
+            <p className="mt-4 text-[17px] font-medium leading-none text-olive lg:text-[20px]">Ponte Championship</p>
+            <h1 id="championship-title" className={`${display} mt-2 font-medium tracking-[-0.04em]`}>
               <span className="block text-[clamp(1.7rem,8.2vw,3.4rem)] leading-[1.02] lg:text-[3.6rem]">Win a share of</span>
               <span className="block whitespace-nowrap text-[clamp(2.4rem,13.6vw,6.4rem)] leading-[0.98] lg:text-[clamp(4rem,6vw,5.6rem)]">{naira(total)}</span>
             </h1>
@@ -160,7 +161,7 @@ export function ChampionshipWays({ prizes, open }: { prizes: Prizes; open: boole
         <h2 id="ways" className={`${h2} text-white`}>
           Three ways to win
         </h2>
-        <p className="mt-4 text-[19px] leading-[1.45] text-cream/90 lg:text-[21px]">Ten prizes in each. You can win in more than one.</p>
+        <p className="mt-4 text-[19px] leading-[1.45] text-cream/90 lg:text-[21px]">30 prizes over 35 days, ten in each. You can win in more than one.</p>
         <div className="mt-8 grid gap-3 lg:mt-12 lg:grid-cols-3">
           {KINDS.map((k) => {
             const p = prizes[k.key];
@@ -195,7 +196,7 @@ export function ChampionshipWays({ prizes, open }: { prizes: Prizes; open: boole
                   </summary>
                   <p className="pb-4 text-[16px] leading-[1.45]">{k.how}</p>
                   <dl className="pb-2">
-                    {[...p.slice(0, 5).map((v, i) => [["1st", "2nd", "3rd", "4th", "5th"][i], naira(v)]), ["6th to 10th", `${naira(p[5])} each`]].map(([a, b]) => (
+                    {[...p.slice(0, 5).map((v, i) => [["1st", "2nd", "3rd", "4th", "5th"][i], naira(v)]), ["6th to 10th", `${naira(p[5])} each`], ["Total", naira(p.reduce((a, b) => a + b, 0))]].map(([a, b]) => (
                       <div key={a} className="flex justify-between border-t border-ink/15 py-2.5 text-[17px]">
                         <dt>{a}</dt>
                         <dd className="font-medium">{b}</dd>
@@ -310,7 +311,7 @@ export function ChampionshipQuestions({ dates }: { dates: string | null }) {
       "When do winners get paid?",
       "Provisional results come out after the contest ends, and you then have 48 hours to appeal by sending “appeal” and your reason on WhatsApp. After checks and appeals, prizes are paid in naira to the winner’s own bank account.",
     ],
-    ["How do I check my place?", "Send “my ranking”, “my referral volume”, “my entries” or “my prize” to Ponte on WhatsApp. Send “leaderboard” to see the top 10."],
+    ["How do I check my place?", "Send “my ranking”, “my referral volume”, “my entries” or “my prize” to Ponte on WhatsApp. Send “championship” or “leaderboard” to follow the contest."],
     ["Are prizes separate from referral earnings?", "Yes. Contest prizes are separate from anything you earn from referrals."],
     [
       "Who runs it?",
