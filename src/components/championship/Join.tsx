@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { asset } from "@/lib/asset";
 import { links } from "@/lib/site";
+import { trafficSource } from "@/lib/traffic-source";
 
 const ENDPOINT = (process.env.NEXT_PUBLIC_TRAFFIC_URL || "https://go.getponte.com/api/t").trim();
 
@@ -12,7 +13,7 @@ function countTap(place: string) {
     const body = JSON.stringify({
       path: `/championship/join-${place}`,
       referrer: document.referrer || "",
-      utm_source: new URLSearchParams(window.location.search).get("utm_source") || "",
+      utm_source: trafficSource(window.location.search),
       new_visitor: false,
     });
     navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: "text/plain" }));
