@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { trafficSource } from "@/lib/traffic-source";
+import { xVisit } from "@/lib/x-visit";
 
 const ENDPOINT = (process.env.NEXT_PUBLIC_TRAFFIC_URL || "https://go.getponte.com/api/t").trim();
 
@@ -38,12 +39,14 @@ export function TrafficBeacon() {
     }
   }, []);
 
-  // Someone who arrived from a paid X ad joins as "x-ad", whichever button or page they join from.
+  // Someone from a paid X ad joins as "x-ad"; someone who opened the contest page from a normal X post
+  // joins as "x-post". It holds for the visit, whichever button or page they join from.
   useEffect(() => {
-    if (!new URLSearchParams(window.location.search).has("twclid")) return;
+    const from = xVisit(window.location.search, document.referrer);
+    if (!from || (from === "x-post" && !/\/championship\/?$/.test(window.location.pathname))) return;
     const label = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="https://wa.me/"]');
-      if (a) a.href = a.href.replace(/\(via%20(website|contest)\)/, "(via%20x-ad)");
+      if (a) a.href = a.href.replace(/\(via%20(website|contest)\)/, `(via%20${from})`);
     };
     document.addEventListener("click", label, true);
     return () => document.removeEventListener("click", label, true);
