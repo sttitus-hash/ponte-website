@@ -19,8 +19,9 @@ export const site = {
   copyrightYear: 2026,
 } as const;
 
-/** Plain WhatsApp chat link, with no referral code: nobody is credited for people who join from the website. */
-const WHATSAPP_LAUNCH = "https://wa.me/447424097033?text=Hi";
+/** Plain WhatsApp chat link, with no referral code: nobody is credited for people who join from the website. The bot reads "(via …)" to record where a new customer came from. */
+const whatsappFrom = (source: string) => `https://wa.me/447424097033?text=Hi%20(via%20${source})`;
+const WHATSAPP_LAUNCH = whatsappFrom("website");
 /** Ponte's support email. */
 export const SUPPORT_EMAIL = "hello@getponte.com";
 
@@ -33,7 +34,7 @@ export const links = {
   /** WhatsApp assistant (wa.me / click-to-chat). */
   whatsapp: env("NEXT_PUBLIC_WHATSAPP_URL", WHATSAPP_LAUNCH),
   /** Championship page: a plain chat link with no referral code. */
-  whatsappChampionship: WHATSAPP_LAUNCH,
+  whatsappChampionship: whatsappFrom("contest"),
   /** Support channel (WhatsApp or help desk). */
   /** Opens the WhatsApp help line (the bot hands "support" to the team). */
   support: env("NEXT_PUBLIC_SUPPORT_URL", "https://wa.me/447424097033?text=support"),

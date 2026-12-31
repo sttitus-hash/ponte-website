@@ -37,5 +37,16 @@ export function TrafficBeacon() {
       /* never break the page for analytics */
     }
   }, []);
+
+  // Someone who arrived from a paid X ad joins as "x-ad", whichever button or page they join from.
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("twclid")) return;
+    const label = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="https://wa.me/"]');
+      if (a) a.href = a.href.replace(/\(via%20(website|contest)\)/, "(via%20x-ad)");
+    };
+    document.addEventListener("click", label, true);
+    return () => document.removeEventListener("click", label, true);
+  }, []);
   return null;
 }
